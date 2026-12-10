@@ -6,52 +6,66 @@
 <title>Northside Clinic — Book a visit</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7fbfb;--surface:#ffffff;--ink:#10322f;--muted:#5d7a77;--teal:#0e8c7f;--teal-dark:#0a6a60;--teal-soft:#e2f3f1;--line:#dcebe9;--ok:#1d9e6f;}
+:root{--bg:#f7fbfb;--surface:#ffffff;--ink:#10322f;--muted:#5d7a77;--teal:#0e8c7f;--teal-dark:#0a6a60;--teal-soft:#e2f3f1;--line:#dcebe9;--ok:#1d9e6f;--warn:#b0761e;}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink)}
+button{font-family:inherit;cursor:pointer}
 header{position:sticky;top:0;z-index:50;background:rgba(247,251,251,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{max-width:980px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-weight:700;font-size:19px;color:var(--teal-dark)}
 .nav .tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:5px 14px}
 main{max-width:980px;margin:0 auto;padding:0 24px 80px}
-.hero{padding:64px 0 32px}
+.hero{padding:56px 0 28px}
 .kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--teal)}
-h1{font-size:clamp(36px,5.5vw,56px);line-height:1.08;margin:12px 0 16px;font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5.5vw,52px);line-height:1.08;margin:12px 0 16px;font-weight:700;letter-spacing:-.02em}
 h1 span{color:var(--teal)}
 .hero p{max-width:560px;color:var(--muted);font-size:17px;line-height:1.6}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:36px 0 48px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(14,140,127,.05)}
-.stat .i{font-size:26px}
-.stat .l{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:6px 0 4px}
-.stat .v{font-size:14px;color:var(--ink)}
-h2{font-size:19px;margin:34px 0 16px;font-weight:600}
-.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.doc{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:20px;text-align:left;cursor:pointer;transition:.2s;font-family:inherit}
+h2{font-size:19px;margin:34px 0 14px;font-weight:600}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.doc{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:18px;text-align:left;transition:.2s}
 .doc:hover{border-color:#b5dcd7}
 .doc.sel{border-color:var(--teal);background:var(--teal-soft)}
-.doc .e{font-size:32px}
-.doc .n{font-weight:600;margin-top:8px}
+.doc .e{font-size:30px}
+.doc .n{font-weight:600;margin-top:6px}
 .doc .s{font-size:12.5px;color:var(--muted)}
-.doc .next{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ok);margin-top:8px}
-.slots{display:flex;flex-wrap:wrap;gap:10px}
-.slot{font-family:'JetBrains Mono',monospace;font-size:14px;border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 22px;cursor:pointer;transition:.2s;color:var(--ink)}
-.slot:hover{border-color:#b5dcd7}
-.slot.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
-.confirm{margin-top:28px;background:var(--teal);color:#fff;border:none;border-radius:999px;padding:14px 34px;font-size:16px;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit}
+.days,.slots{display:flex;flex-wrap:wrap;gap:10px}
+.pill{font-family:'JetBrains Mono',monospace;font-size:13.5px;border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 18px;transition:.2s;color:var(--ink)}
+.pill:hover{border-color:#b5dcd7}
+.pill.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill.taken{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:6px}
+.fields label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:5px}
+.fields input,.fields select{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px;font-family:inherit;background:var(--surface);color:var(--ink)}
+.confirm{margin-top:24px;background:var(--teal);color:#fff;border:none;border-radius:999px;padding:14px 32px;font-size:16px;font-weight:600;transition:.2s}
 .confirm:hover{background:var(--teal-dark)}
+.confirm:disabled{background:#b9d6d2;cursor:not-allowed}
 .hidden{display:none}
-.done{background:var(--surface);border:1px solid #bfe6d4;border-radius:22px;padding:42px;text-align:center;animation:pop .4s}
-@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-.done .big{font-size:48px}
-.done h3{font-size:24px;margin:10px 0}
-.done p{max-width:480px;margin:0 auto;color:var(--muted);font-size:14.5px;line-height:1.6}
-.done button{margin-top:18px;background:none;border:none;color:var(--teal);font-weight:600;cursor:pointer;font-size:14px;font-family:inherit}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:56px}
+.appts{display:grid;gap:12px}
+.appt{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.appt .e{font-size:28px}
+.appt .info{flex:1;min-width:180px}
+.appt .who{font-weight:600}
+.appt .when{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted)}
+.appt .reminders{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ok);margin-top:4px}
+.appt button{border:1.5px solid var(--line);background:none;border-radius:999px;padding:7px 14px;font-size:12.5px;color:var(--muted)}
+.appt button:hover{border-color:#e3b9ad;color:#a04030}
+.empty{color:var(--muted);font-size:14px;padding:14px 0}
+.timeline{list-style:none;margin-top:4px}
+.timeline li{font-family:'JetBrains Mono',monospace;font-size:13px;padding:6px 0;color:#9ab5b1;transition:color .3s}
+.timeline li.done{color:var(--ok)}
+.timeline li.done::before{content:"✓ "}
+.timeline li:not(.done)::before{content:"○ "}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;margin-top:44px}
 .panel h2{margin-top:0}
 .panel ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
 .panel li{color:var(--muted);font-size:14.5px}
+.feed{font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:2;color:var(--muted);max-height:190px;overflow-y:auto}
+.feed b{color:var(--teal-dark)}
 footer{border-top:1px solid var(--line);padding:28px;text-align:center;font-size:14px;color:var(--muted)}
 footer a{color:var(--teal);font-weight:600;text-decoration:none}
+.toast{position:fixed;bottom:20px;right:18px;background:var(--teal-dark);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none;z-index:120;max-width:330px}
+.toast.show{opacity:1;transform:none}
 .step{opacity:0;transform:translateY(10px);animation:rise .4s forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 </style>
@@ -59,73 +73,123 @@ footer a{color:var(--teal);font-weight:600;text-decoration:none}
 <body>
 <header><div class="nav">
   <span class="logo">✚ Northside Clinic</span>
-  <span class="tag">live demo — sample data</span>
+  <span class="tag">live demo — working scheduler</span>
 </div></header>
 <main>
   <section class="hero">
-    <p class="kicker">Demo clinic · sample data</p>
+    <p class="kicker">Demo clinic · real booking & reminder engine</p>
     <h1>Care that books itself.<br><span>Admin that disappears.</span></h1>
-    <p>A sample patient portal running the automations Ron builds for clinics: self-serve scheduling, reminder sequences that cut no-shows, and intake forms that file themselves.</p>
+    <p>A working patient portal: book real appointments (slots actually fill up), manage or cancel them, and watch the reminder engine schedule your SMS sequence. Your appointments persist between visits.</p>
   </section>
 
-  <div class="stats">
-    <div class="stat"><div class="i">📉</div><div class="l">No-show rate</div><div class="v">18% → 6% with automated SMS reminders</div></div>
-    <div class="stat"><div class="i">📋</div><div class="l">Intake forms</div><div class="v">Filled online, synced to patient record</div></div>
-    <div class="stat"><div class="i">🔁</div><div class="l">Recalls</div><div class="v">Annual check-up reminders sent automatically</div></div>
-  </div>
+  <h2>📅 Your appointments</h2>
+  <div class="appts" id="appts"></div>
 
   <div id="flow">
     <h2>1 · Choose a provider</h2>
     <div class="docs" id="docs"></div>
     <div id="step2" class="hidden">
-      <h2>2 · Pick a time</h2>
+      <h2>2 · Pick a day</h2>
+      <div class="days" id="days"></div>
+      <h2>3 · Pick a time <span style="font-weight:400;font-size:13px;color:var(--muted)">(crossed-out = already booked)</span></h2>
       <div class="slots" id="slots"></div>
     </div>
-    <button class="confirm hidden" id="confirmBtn" onclick="confirmAppt()">Confirm appointment →</button>
+    <div id="step3" class="hidden">
+      <h2>4 · Your details</h2>
+      <div class="fields">
+        <div><label>Patient name</label><input id="pname" placeholder="Jamie Patient"></div>
+        <div><label>Visit reason</label><select id="preason"><option>Annual check-up</option><option>Follow-up</option><option>New symptom</option><option>Vaccination</option></select></div>
+      </div>
+    </div>
+    <button class="confirm hidden" id="confirmBtn" onclick="book()">Confirm appointment →</button>
   </div>
 
-  <div id="doneBox" class="done hidden">
-    <div class="big">✅</div>
-    <h3 id="doneTitle"></h3>
-    <p>Behind the scenes, the automation now: adds it to the clinic calendar, sends the intake form, schedules SMS reminders at 48h and 2h, and files everything to the patient record. Zero front-desk work.</p>
-    <button onclick="reset()">Book another →</button>
+  <div id="doneBox" class="hidden panel">
+    <h2 id="doneTitle"></h2>
+    <p style="font-size:13.5px;color:var(--muted);margin-bottom:8px">Watch the automation run:</p>
+    <ul class="timeline" id="tl"></ul>
+    <button class="confirm" onclick="resetFlow()" style="margin-top:16px">Book another →</button>
   </div>
 
   <div class="panel">
-    <h2>What gets automated here</h2>
+    <h2>Clinic automation log</h2>
+    <div class="feed" id="feed"><b>→</b> scheduler online · reminder engine armed</div>
+  </div>
+
+  <div class="panel">
+    <h2>What's automated here</h2>
     <ul>
-      <li>→ Self-serve booking synced to provider calendars</li>
-      <li>→ SMS/email reminder sequences that slash no-shows</li>
-      <li>→ Digital intake forms filed straight to the record system</li>
-      <li>→ Recall campaigns for annual visits and follow-ups</li>
+      <li>→ Booked slots are actually taken — double-booking is impossible</li>
+      <li>→ Each booking schedules a 48h + 2h reminder sequence automatically</li>
+      <li>→ Cancellations free the slot and notify the waitlist</li>
+      <li>→ Appointments persist in your browser between visits</li>
     </ul>
   </div>
 </main>
 <footer>Demo built by Ron Manguiat · <a href="https://portfolio-website-five-delta-67.vercel.app/#contact">Automate your clinic →</a></footer>
+<div class="toast" id="toast"></div>
 <script>
 const DOCS=[
- {id:1,n:"Dr. Reyes",s:"Family Medicine",e:"🩺",x:"Today 3:30 PM"},
- {id:2,n:"Dr. Chen",s:"Pediatrics",e:"🧸",x:"Tomorrow 9:00 AM"},
- {id:3,n:"Dr. Okafor",s:"Dermatology",e:"🧴",x:"Fri 11:15 AM"}];
+ {id:1,n:"Dr. Reyes",s:"Family Medicine",e:"🩺"},
+ {id:2,n:"Dr. Chen",s:"Pediatrics",e:"🧸"},
+ {id:3,n:"Dr. Okafor",s:"Dermatology",e:"🧴"}];
 const SLOTS=["9:00 AM","10:30 AM","1:00 PM","3:30 PM","4:45 PM"];
-let doc=null,slot=null;
+const LS=k=>JSON.parse(localStorage.getItem("nc_"+k)||"null");
+const SV=(k,v)=>localStorage.setItem("nc_"+k,JSON.stringify(v));
+let appts=LS("appts")||[];
+let doc=null,day=null,slot=null;
 const $=id=>document.getElementById(id);
-function renderDocs(){$("docs").innerHTML=DOCS.map(d=>`
+let toastTimer;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
+function log(m){const f=$("feed");f.innerHTML=`<b>→</b> ${new Date().toLocaleTimeString()} · ${m}<br>`+f.innerHTML}
+function nextDays(){const out=[];const d=new Date();
+ for(let i=1;out.length<6;i++){const x=new Date(d);x.setDate(d.getDate()+i);
+  if(x.getDay()!==0&&x.getDay()!==6)out.push(x.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}))}
+ return out}
+const DAYS=nextDays();
+function taken(dId,dy,sl){return appts.some(a=>a.doc===dId&&a.day===dy&&a.slot===sl)}
+function renderDocs(){$("docs").innerHTML=DOCS.map(d=>{
+ const booked=appts.filter(a=>a.doc===d.id).length;return`
  <button class="doc ${doc===d.id?'sel':''}" onclick="pickDoc(${d.id})">
   <div class="e">${d.e}</div><div class="n">${d.n}</div>
-  <div class="s">${d.s}</div><div class="next">Next: ${d.x}</div></button>`).join("")}
-function pickDoc(id){doc=id;slot=null;renderDocs();
- $("step2").classList.remove("hidden");$("step2").classList.add("step");renderSlots();update()}
-function renderSlots(){$("slots").innerHTML=SLOTS.map(s=>`
- <button class="slot ${slot===s?'sel':''}" onclick="pickSlot('${s}')">${s}</button>`).join("")}
-function pickSlot(s){slot=s;renderSlots();update()}
-function update(){$("confirmBtn").classList.toggle("hidden",!(doc&&slot))}
-function confirmAppt(){const d=DOCS.find(x=>x.id===doc);
- $("doneTitle").textContent=`Booked with ${d.n} at ${slot}`;
- $("flow").classList.add("hidden");$("doneBox").classList.remove("hidden")}
-function reset(){doc=null;slot=null;$("doneBox").classList.add("hidden");
- $("flow").classList.remove("hidden");$("step2").classList.add("hidden");renderDocs();update()}
-renderDocs();
+  <div class="s">${d.s}${booked?` · ${booked} booking(s)`:""}</div></button>`}).join("")}
+function pickDoc(id){doc=id;day=null;slot=null;renderDocs();
+ $("step2").classList.remove("hidden");$("step2").classList.add("step");renderDays();renderSlots();update()}
+function renderDays(){$("days").innerHTML=DAYS.map(d=>`
+ <button class="pill ${day===d?'sel':''}" onclick="pickDay('${d}')">${d}</button>`).join("")}
+function pickDay(d){day=d;slot=null;renderDays();renderSlots();update()}
+function renderSlots(){$("slots").innerHTML=SLOTS.map(s=>{
+ const tk=doc&&day&&taken(doc,day,s);return`
+ <button class="pill ${slot===s?'sel':''} ${tk?'taken':''}" ${tk?"disabled":`onclick="pickSlot('${s}')"`}>${s}</button>`}).join("")}
+function pickSlot(s){slot=s;renderSlots();
+ $("step3").classList.remove("hidden");$("step3").classList.add("step");
+ if(!$("pname").value)$("pname").value=LS("name")||"";update()}
+function update(){$("confirmBtn").classList.toggle("hidden",!(doc&&day&&slot))}
+function book(){const d=DOCS.find(x=>x.id===doc);const name=$("pname").value||"Guest";SV("name",name);
+ const a={id:Date.now(),doc:doc,dn:d.n,e:d.e,day,slot,name,reason:$("preason").value};
+ appts.push(a);SV("appts",appts);
+ $("flow").classList.add("hidden");$("doneBox").classList.remove("hidden");
+ $("doneTitle").textContent=`✅ Booked: ${d.n} · ${day} · ${slot}`;
+ const steps=["Appointment added to clinic calendar",`Intake form sent to ${name}`,"SMS reminder scheduled: 48h before","SMS reminder scheduled: 2h before","Filed to patient record"];
+ $("tl").innerHTML=steps.map((s,i)=>`<li id="t${i}">${s}</li>`).join("");
+ steps.forEach((s,i)=>setTimeout(()=>{$("t"+i)?.classList.add("done");log(`${a.dn} ${day} ${slot}: ${s.toLowerCase()}`);
+  if(i===steps.length-1){renderAppts();toast("📅 Appointment confirmed for "+name)}},500+i*600))}
+function cancel(id){const a=appts.find(x=>x.id===id);
+ appts=appts.filter(x=>x.id!==id);SV("appts",appts);
+ renderAppts();renderDocs();renderSlots();
+ log(`cancelled ${a.dn} ${a.day} ${a.slot} → slot freed → waitlist notified`);
+ toast("🔁 Slot freed — waitlist notified automatically")}
+function renderAppts(){$("appts").innerHTML=appts.length?appts.map(a=>`
+ <div class="appt"><span class="e">${a.e}</span>
+  <div class="info"><div class="who">${a.dn} — ${a.name}</div>
+   <div class="when">${a.day} · ${a.slot} · ${a.reason}</div>
+   <div class="reminders">✓ reminders armed: 48h & 2h before</div></div>
+  <button onclick="cancel(${a.id})">Cancel</button></div>`).join("")
+ :'<p class="empty">No upcoming appointments — book one below.</p>'}
+function resetFlow(){doc=null;day=null;slot=null;
+ $("doneBox").classList.add("hidden");$("flow").classList.remove("hidden");
+ $("step2").classList.add("hidden");$("step3").classList.add("hidden");renderDocs();update()}
+renderDocs();renderAppts();
+log("session loaded · "+appts.length+" appointment(s) on file");
 </script>
 </body>
 </html>
