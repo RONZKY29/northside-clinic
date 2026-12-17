@@ -15,7 +15,12 @@ header{position:sticky;top:0;z-index:50;background:rgba(247,251,251,.92);backdro
 .logo{font-weight:700;font-size:19px;color:var(--teal-dark)}
 .nav .tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:5px 14px}
 main{max-width:980px;margin:0 auto;padding:0 24px 80px}
-.hero{padding:56px 0 28px}
+.hero{padding:56px 0 28px;position:relative}
+#bg3d{position:absolute;right:-30px;top:0;width:min(380px,42vw);height:320px;pointer-events:none;opacity:.9}
+@media(max-width:760px){#bg3d{opacity:.18;right:-90px}}
+.simtag{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--teal-dark);background:var(--teal-soft);border-radius:999px;padding:6px 16px}
+.simtag .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
 .kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--teal)}
 h1{font-size:clamp(34px,5.5vw,52px);line-height:1.08;margin:12px 0 16px;font-weight:700;letter-spacing:-.02em}
 h1 span{color:var(--teal)}
@@ -80,6 +85,8 @@ footer a{color:var(--teal);font-weight:600;text-decoration:none}
     <p class="kicker">Demo clinic · real booking & reminder engine</p>
     <h1>Care that books itself.<br><span>Admin that disappears.</span></h1>
     <p>A working patient portal: book real appointments (slots actually fill up), manage or cancel them, and watch the reminder engine schedule your SMS sequence. Your appointments persist between visits.</p>
+    <span class="simtag"><span class="dot"></span> LIVE FRONT DESK: check-ins, reminders & recalls running on their own</span>
+    <canvas id="bg3d"></canvas>
   </section>
 
   <h2>📅 Your appointments</h2>
@@ -190,6 +197,49 @@ function resetFlow(){doc=null;day=null;slot=null;
  $("step2").classList.add("hidden");$("step3").classList.add("hidden");renderDocs();update()}
 renderDocs();renderAppts();
 log("session loaded · "+appts.length+" appointment(s) on file");
+
+/* ---- LIVE FRONT-DESK SIMULATION ---- */
+const PATIENTS=["R. Flores","A. Nguyen","T. Brooks","K. Yamada","D. Osei","L. Moreau"];
+const EVENTS=[
+ p=>`🚪 ${p} checked in via kiosk → chart pulled, provider notified`,
+ p=>`📲 48h reminder delivered to ${p} → confirmed with one tap`,
+ p=>`📋 ${p} completed intake online → filed to record, flags: none`,
+ p=>`🔁 recall engine: ${p} due for annual visit → invite sent`,
+ p=>`✉️ no-show risk model flagged ${p} → extra reminder queued`,
+ p=>`🧾 visit note for ${p} auto-summarized → sent for provider sign-off`];
+setInterval(()=>{
+ const p=PATIENTS[Math.floor(Math.random()*PATIENTS.length)];
+ log(EVENTS[Math.floor(Math.random()*EVENTS.length)](p));
+},7000);
+
+/* ---- 3D rotating medical cross + orbiting cells (Three.js) ---- */
+(function(){const s=document.createElement("script");
+ s.src="https://unpkg.com/three@0.160.0/build/three.min.js";
+ s.onload=()=>{const cv=document.getElementById("bg3d");if(!cv)return;
+  const W=cv.offsetWidth,H=cv.offsetHeight;
+  const ren=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+  ren.setSize(W,H);ren.setPixelRatio(Math.min(devicePixelRatio,2));
+  const sc=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(50,W/H,.1,100);cam.position.z=8;
+  sc.add(new THREE.AmbientLight(0xffffff,.8));
+  const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(2,4,5);sc.add(dl);
+  const mat=new THREE.MeshStandardMaterial({color:0x0e8c7f,roughness:.35,metalness:.1});
+  const cross=new THREE.Group();
+  const a=new THREE.Mesh(new THREE.BoxGeometry(3,1,1),mat);
+  const b=new THREE.Mesh(new THREE.BoxGeometry(1,3,1),mat);
+  cross.add(a,b);sc.add(cross);
+  const cells=new THREE.Group();
+  const cellMat=new THREE.MeshStandardMaterial({color:0x7fd4c9,roughness:.6});
+  for(let i=0;i<14;i++){const c=new THREE.Mesh(new THREE.SphereGeometry(.14,12,12),cellMat);
+   c.userData={r:2.6+Math.random()*1.4,sp:.3+Math.random()*.5,ph:Math.random()*6,ty:(Math.random()-.5)*2};
+   cells.add(c)}
+  sc.add(cells);let t=0;
+  (function anim(){requestAnimationFrame(anim);t+=.016;
+   cross.rotation.y+=.008;cross.rotation.x=Math.sin(t*.4)*.25;
+   cells.children.forEach(c=>{const u=c.userData;
+    c.position.set(Math.cos(t*u.sp+u.ph)*u.r,Math.sin(t*u.sp*1.3+u.ph)*u.ty,Math.sin(t*u.sp+u.ph)*u.r)});
+   ren.render(sc,cam)})()};
+ document.head.appendChild(s)})();
 </script>
 </body>
 </html>
